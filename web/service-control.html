@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>服务管理 · 声笺</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <script src="/static/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/workspace.css">
+</head>
+<body class="service-control-page">
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="icon-wave" viewBox="0 0 24 24">
+      <path d="M3 12h2l2.2-5.8L10.5 18l2.7-12 2.3 10 1.7-4H21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3.7" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24">
+      <path d="M19.5 15.2A7.8 7.8 0 0 1 8.8 4.5 8.8 8.8 0 1 0 19.5 15.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="10.8" cy="10.8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M15.5 15.5 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <header class="service-control-topbar">
+    <a class="service-control-brand" href="http://localhost:8010/#view-service">
+      <span class="brand-mark"><svg><use href="#icon-wave"></use></svg></span>
+      <span><strong>声笺</strong><small>本机服务管理</small></span>
+    </a>
+    <div class="topbar-actions">
+      <button class="theme-toggle" type="button" data-role="theme-toggle" aria-label="切换主题">
+        <svg class="theme-icon theme-icon-sun"><use href="#icon-sun"></use></svg>
+        <svg class="theme-icon theme-icon-moon"><use href="#icon-moon"></use></svg>
+        <span data-role="theme-label">浅色</span>
+      </button>
+      <a class="theme-toggle" href="http://localhost:8010/#view-service">打开语音工作台</a>
+    </div>
+  </header>
+
+  <main class="service-control-main">
+    <header class="page-head service-page-head">
+      <div>
+        <span class="page-eyebrow">独立管理端</span>
+        <h1>服务管理</h1>
+        <p>音频主服务停止时仍可访问。统一检测 WSL、Dify、Docker 与 Windows 本机服务，并查看资源趋势。</p>
+      </div>
+      <div class="page-specs" aria-label="服务信息">
+        <span>音频 8010</span><span>管理端 8011</span><span>Agent 8012</span>
+      </div>
+    </header>
+    <div class="service-manager" data-role="service-manager"></div>
+  </main>
+
+  <script type="module" src="/static/js/service-control-standalone.js"></script>
+</body>
+</html>

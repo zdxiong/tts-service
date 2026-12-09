@@ -1,0 +1,20 @@
+[Unit]
+Description=Shengjian Local Service Manager
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/xiongzhendong/qwen3-tts
+Environment=VOXCPM_ROOT=/home/xiongzhendong/qwen3-tts
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /home/xiongzhendong/qwen3-tts/deploy/service_manager.py --root /home/xiongzhendong/qwen3-tts --host 127.0.0.1 --port 8011
+Restart=always
+RestartSec=3
+TimeoutStopSec=10
+PrivateTmp=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

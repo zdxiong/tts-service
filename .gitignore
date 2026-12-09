@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local TTS model weights
+models/
+
+# Runtime-generated user audio and logs
+audio_library/
+voice_anchors/
+outputs/

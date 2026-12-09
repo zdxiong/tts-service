@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>声笺 · 本地语音工作台</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <script src="/static/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/workspace.css?v=20261120-2">
+</head>
+<body>
+<svg class="svg-sprite" aria-hidden="true">
+  <symbol id="icon-wave" viewBox="0 0 24 24">
+    <path d="M3 12h2l2.2-5.8L10.5 18l2.7-12 2.3 10 1.7-4H21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="icon-mic" viewBox="0 0 24 24">
+    <rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="icon-copy" viewBox="0 0 24 24">
+    <rect x="8" y="8" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="icon-sparkle" viewBox="0 0 24 24">
+    <path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="icon-radio" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="icon-cloud" viewBox="0 0 24 24">
+    <path d="M7.2 18.2h10.1a3.7 3.7 0 0 0 .5-7.4A5.7 5.7 0 0 0 7 8.7a4.8 4.8 0 0 0 .2 9.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M8.3 12.6h2.3l1.2-2.2 1.3 4.2 1.1-2h1.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="icon-folder" viewBox="0 0 24 24">
+    <path d="M3.5 6.8A2.3 2.3 0 0 1 5.8 4.5h4l1.8 2h6.6a2.3 2.3 0 0 1 2.3 2.3v8.4a2.3 2.3 0 0 1-2.3 2.3H5.8a2.3 2.3 0 0 1-2.3-2.3V6.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="icon-file" viewBox="0 0 24 24">
+    <path d="M6.5 3.5h7.8l3.2 3.2v13.8H6.5z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/>
+    <path d="M14.3 3.5v3.7h3.2" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/>
+  </symbol>  <symbol id="icon-settings" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M12 3.2v2.1M12 18.7v2.1M20.8 12h-2.1M5.3 12H3.2M18.2 5.8l-1.5 1.5M7.3 16.7l-1.5 1.5M18.2 18.2l-1.5-1.5M7.3 7.3 5.8 5.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    <circle cx="12" cy="12" r="7.1" fill="none" stroke="currentColor" stroke-width="1.45"/>
+  </symbol>  <symbol id="icon-doc" viewBox="0 0 24 24">
+    <path d="M6.5 3.5h7.8l3.2 3.2v13.8H6.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M14.3 3.5v3.7h3.2M9.3 11h5.4M9.3 14.2h5.4M9.3 17.4h3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="icon-library" viewBox="0 0 24 24">
+    <path d="M5 4h4v16H5zM11 4h3v16h-3zM16 5l3.2-.8 3.3 14.4-3.2.8L16 5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="icon-arrow" viewBox="0 0 24 24">
+    <path d="M5 12h13M13 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="icon-search" viewBox="0 0 24 24">
+    <circle cx="10.8" cy="10.8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M15.5 15.5 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="icon-upload" viewBox="0 0 24 24">
+    <path d="M12 16V4M7.5 8.5 12 4l4.5 4.5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="icon-cpu" viewBox="0 0 24 24">
+    <rect x="6" y="6" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M9 1.5V6M15 1.5V6M9 18v4.5M15 18v4.5M1.5 9H6M1.5 15H6M18 9h4.5M18 15h4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="icon-play" viewBox="0 0 24 24">
+    <path d="m9 6 9 6-9 6V6Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="icon-pause" viewBox="0 0 24 24">
+    <path d="M8 6h3v12H8zM13 6h3v12h-3z" fill="currentColor"/>
+  </symbol>
+  <symbol id="icon-sun" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="3.7" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="icon-moon" viewBox="0 0 24 24">
+    <path d="M19.5 15.2A7.8 7.8 0 0 1 8.8 4.5 8.8 8.8 0 1 0 19.5 15.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="icon-close" viewBox="0 0 24 24">
+    <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand-lockup">
+      <div class="brand-mark"><svg><use href="#icon-wave"></use></svg></div>
+      <div class="brand-copy">
+        <strong>声笺</strong>
+        <span>VoxCPM2 本地语音工作台</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="主导航">
+      <div class="nav-section">
+        <span class="nav-heading">创作</span>
+        <button class="menu-item active" type="button" data-view="view-create" data-title="生成语音" aria-label="生成语音">
+          <span class="menu-icon"><svg><use href="#icon-sparkle"></use></svg></span>
+          <span class="menu-copy"><strong>生成语音</strong><small>先由 AI 创作，再合成音频</small></span>
+          <span class="menu-dot"></span>
+        </button>
+        <button class="menu-item" type="button" data-view="view-custom" data-title="预设音色" aria-label="预设音色">
+          <span class="menu-icon"><svg><use href="#icon-mic"></use></svg></span>
+          <span class="menu-copy"><strong>预设音色</strong><small>选择预设音色生成语音</small></span>
+          <span class="menu-dot"></span>
+        </button>
+        <button class="menu-item" type="button" data-view="view-clone" data-title="声音克隆" aria-label="声音克隆">
+          <span class="menu-icon"><svg><use href="#icon-copy"></use></svg></span>
+          <span class="menu-copy"><strong>声音克隆</strong><small>用参考音频复刻声线</small></span>
+          <span class="menu-dot"></span>
+        </button>
+        <button class="menu-item" type="button" data-view="view-design" data-title="音色设计" aria-label="音色设计">
+          <span class="menu-icon"><svg><use href="#icon-sparkle"></use></svg></span>
+          <span class="menu-copy"><strong>音色设计</strong><small>用文字描述创造声音</small></span>
+          <span class="menu-dot"></span>
+        </button>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-heading">工作台</span>
+        <button class="menu-item" type="button" data-view="view-stream" data-title="实时流式" aria-label="实时流式">
+          <span class="menu-icon"><svg><use href="#icon-radio"></use></svg></span>
+          <span class="menu-copy"><strong>实时流式</strong><small>原生音频流式播放</small></span>
+          <span class="menu-dot"></span>
+        </button>
+        <button class="menu-item" type="button" data-view="view-doubao" data-title="豆包语音" aria-label="豆包语音">
+          <span class="menu-icon"><svg><use href="#icon-cloud"></use></svg></span>
+          <span class="menu-copy"><strong>豆包语音</strong><small>自然语音在线合成</small></span>
+          <span class="menu-dot"></span>
+        </button>
+        <button class="menu-item" type="button" data-view="view-library" data-title="音频库" aria-label="音频库">
+          <span class="menu-icon"><svg><use href="#icon-library"></use></svg></span>
+          <span class="menu-copy"><strong>音频库</strong><small>管理全部生成作品</small></span>
+          <span class="menu-dot"></span>
+        </button>
+        <button class="menu-item" type="button" data-view="view-project-files" data-title="项目文件" aria-label="项目文件">
+          <span class="menu-icon"><svg><use href="#icon-folder"></use></svg></span>
+          <span class="menu-copy"><strong>项目文件</strong><small>按目录层级浏览源码</small></span>
+          <span class="menu-dot"></span>
+        </button>
+        <button class="menu-item" type="button" data-view="view-service" data-title="服务管理" aria-label="服务管理">
+          <span class="menu-icon"><svg><use href="#icon-settings"></use></svg></span>
+          <span class="menu-copy"><strong>服务管理</strong><small>集中管理服务与资源监控</small></span>
+          <span class="menu-dot"></span>
+        </button>
+        <button class="menu-item" type="button" data-view="view-api-docs" data-title="API 文档" aria-label="API 文档">
+          <span class="menu-icon"><svg><use href="#icon-doc"></use></svg></span>
+          <span class="menu-copy"><strong>API 文档</strong><small>查阅 HTTP 与 WebSocket 接口</small></span>
+          <span class="menu-dot"></span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="sidebar-runtime">
+      <div class="runtime-icon"><svg><use href="#icon-cpu"></use></svg></div>
+      <div>
+        <strong>本地推理引擎</strong>
+        <span>RTX 4060 Ti · 16 GB</span>
+      </div>
+      <i class="runtime-dot"></i>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="workspace-topbar">
+      <div class="workspace-context">
+        <span class="workspace-kicker">声笺语音工作台</span>
+        <strong data-role="workspace-title">预设音色</strong>
+      </div>
+      <div class="topbar-actions">
+        <button class="theme-toggle" type="button" data-role="theme-toggle" aria-label="切换到深色主题">
+          <svg class="theme-icon theme-icon-sun"><use href="#icon-sun"></use></svg>
+          <svg class="theme-icon theme-icon-moon"><use href="#icon-moon"></use></svg>
+          <span data-role="theme-label">浅色</span>
+        </button>
+        <div class="service-status" data-role="service-status" aria-live="polite">
+          <span class="dot pending" data-role="service-dot"></span>
+          <span data-role="service-label">正在检查服务</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace-main">
+      <section class="view active" id="view-create" aria-labelledby="create-title" data-role="create-page">
+        <header class="page-head create-page-head">
+          <div>
+            <span class="page-eyebrow">AI 创作 · 本地与云端语音</span>
+            <h1 id="create-title">从一段想法到声音</h1>
+            <p>先让 Dify 写出适合朗读的正文，再选择 VoxCPM2 或豆包。音频会边生成边播放，完成后自动保存到音频库。</p>
+          </div>
+          <div class="create-readiness" aria-label="创作服务状态">
+            <span class="create-readiness-item" data-role="create-dify-state"><i></i>Dify 检查中</span>
+            <span class="create-readiness-item" data-role="create-doubao-state"><i></i>豆包检查中</span>
+          </div>
+        </header>
+
+        <div class="create-layout">
+          <form class="create-workbench" data-role="create-form" novalidate>
+            <section class="create-compose">
+              <div class="create-section-head">
+                <div>
+                  <span class="create-step">01 · 创作要求</span>
+                  <h2>你想让这段声音讲什么？</h2>
+                  <p>描述主题、语气和大致篇幅。Dify 会整理成可直接朗读的正文。</p>
+                </div>
+              </div>
+
+              <label class="sr-only" for="create-prompt">创作要求</label>
+              <textarea class="create-prompt" id="create-prompt" data-role="create-prompt" maxlength="5000" placeholder="例如：写一段三分钟以内的城市清晨随笔，语气平静自然，像日常聊天，不要夸张抒情。"></textarea>
+              <div class="create-prompt-meta">
+                <span>不需要自己写台词，描述目标即可</span>
+                <span><b data-role="create-prompt-count">0</b> / 5000</span>
+              </div>
+
+              <div class="create-prompt-suggestions" aria-label="创作要求示例">
+                <button type="button" data-create-example="写一段关于雨天咖啡馆的短文，语气安静、自然，像朋友聊天。">雨天咖啡馆</button>
+                <button type="button" data-create-example="用清楚、亲切的语气介绍一款本地语音工具，控制在两分钟内。">产品介绍</button>
+                <button type="button" data-create-example="创作一段适合睡前收听的短篇散文，节奏舒缓，不要夸张抒情。">睡前短文</button>
+              </div>
+
+              <section class="create-script-block" data-role="create-script-block" hidden>
+                <div class="create-script-head">
+                  <div>
+                    <span class="create-step">02 · 朗读文稿</span>
+                    <h2>AI 写好的正文</h2>
+                  </div>
+                  <span class="create-script-count" data-role="create-script-count">0 字</span>
+                </div>
+                <label class="sr-only" for="create-script">AI 生成的朗读文稿</label>
+                <textarea id="create-script" data-role="create-script" maxlength="5000" placeholder="AI 生成的正文会显示在这里"></textarea>
+                <p class="create-script-note" data-role="create-script-note">可以在合成前手动调整正文和标点。</p>
+              </section>
+
+              <section class="create-progress" data-role="create-progress" role="status" aria-live="assertive" hidden>
+                <div class="create-progress-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="create-progress-copy">
+                  <strong data-role="create-progress-title">正在创作文案</strong>
+                  <span data-role="create-progress-note">Dify 正在根据你的要求组织正文…</span>
+                </div>
+                <button class="create-stop" type="button" data-role="create-stop">停止</button>
+                <div class="create-progress-track" aria-hidden="true"><i data-role="create-progress-bar"></i></div>
+              </section>
+
+              <div class="create-actions">
+                <button class="btn btn-primary create-submit" type="submit">
+                  <span data-role="create-submit-label">生成文案并流式播放</span>
+                  <svg><use href="#icon-arrow"></use></svg>
+                </button>
+                <button class="btn btn-ghost" type="button" data-role="create-script-only">仅生成文案</button>
+                <button class="btn btn-ghost" type="button" data-role="create-regenerate" hidden>按当前文稿重新合成</button>
+              </div>
+              <div class="hint create-status" data-role="create-status" aria-live="polite"></div>
+            </section>
+
+            <aside class="create-settings">
+              <div class="settings-head create-settings-head">
+                <span class="settings-label">声音输出</span>
+                <small>生成后自动入库</small>
+              </div>
+
+              <div class="create-provider-switch" role="group" aria-label="语音提供方">
+                <button class="create-provider-option is-active" type="button" data-create-provider="local" aria-pressed="true">
+                  <span>本地语音</span><small>VoxCPM2 流式</small>
+                </button>
+                <button class="create-provider-option" type="button" data-create-provider="doubao" aria-pressed="false">
+                  <span>豆包语音</span><small>在线流式</small>
+                </button>
+              </div>
+
+              <div class="create-provider-panel" data-role="create-local-panel">
+                <div class="field">
+                  <label for="create-local-speaker">预设音色</label>
+                  <select id="create-local-speaker" data-role="create-local-speaker" data-meta="speakers"></select>
+                </div>
+                <div class="field">
+                  <label for="create-local-instruct">表达方式 <span>可选</span></label>
+                  <textarea id="create-local-instruct" data-role="create-local-instruct" maxlength="500" placeholder="例如：像面对面交谈，语速自然，少一些夸张起伏。"></textarea>
+                </div>
+                <div class="field field-static">
+                  <label>语言</label>
+                  <span>由正文自动识别</span>
+                </div>
+              </div>
+
+              <div class="create-provider-panel" data-role="create-doubao-panel" hidden>
+                <div class="create-doubao-state" data-role="create-doubao-server-state">
+                  <i></i>
+                  <div><strong>正在读取豆包配置</strong><span>可留空使用服务端凭证</span></div>
+                </div>
+                <div class="field">
+                  <label for="create-doubao-voice">豆包音色</label>
+                  <select id="create-doubao-voice" data-role="create-doubao-voice"></select>
+                </div>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="create-doubao-resource">模型版本</label>
+                    <select id="create-doubao-resource" data-role="create-doubao-resource"></select>
+                  </div>
+                  <div class="field">
+                    <label for="create-doubao-sample-rate">采样率</label>
+                    <select id="create-doubao-sample-rate" data-role="create-doubao-sample-rate">
+                      <option value="24000">24 kHz</option>
+                      <option value="16000">16 kHz</option>
+                      <option value="48000">48 kHz</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="create-doubao-speech-rate">语速</label>
+                  <select id="create-doubao-speech-rate" data-role="create-doubao-speech-rate">
+                    <option value="-25">偏慢</option>
+                    <option value="-10">稍慢</option>
+                    <option value="0" selected>自然</option>
+                    <option value="10">稍快</option>
+                    <option value="25">偏快</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="create-doubao-context">语气与场景 <span>不朗读</span></label>
+                  <textarea id="create-doubao-context" data-role="create-doubao-context" maxlength="500" placeholder="例如：自然、克制的日常交流语气，短句也保持连贯。"></textarea>
+                </div>
+                <details class="create-credentials">
+                  <summary>豆包凭证设置</summary>
+                  <p>服务端已配置时可留空。这里需要语音技术控制台的 API Key，火山方舟的 <code>ark-...</code> 密钥不适用。</p>
+                  <div class="field">
+                    <label for="create-doubao-api-key">API Key</label>
+                    <input id="create-doubao-api-key" data-role="create-doubao-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="仅用于当前页面连接">
+                  </div>
+                  <details class="create-legacy">
+                    <summary>旧版 App ID / Access Token</summary>
+                    <div class="field">
+                      <label for="create-doubao-app-id">App ID</label>
+                      <input id="create-doubao-app-id" data-role="create-doubao-app-id" autocomplete="off" spellcheck="false">
+                    </div>
+                    <div class="field">
+                      <label for="create-doubao-access-token">Access Token</label>
+                      <input id="create-doubao-access-token" data-role="create-doubao-access-token" type="password" autocomplete="off" spellcheck="false">
+                    </div>
+                  </details>
+                </details>
+              </div>
+
+              <div class="create-common-settings">
+                <div class="field">
+                  <label for="create-length">目标文稿长度</label>
+                  <select id="create-length" data-role="create-length">
+                    <option value="300">短篇 · 约 300 字</option>
+                    <option value="600" selected>适中 · 约 600 字</option>
+                    <option value="1200">较长 · 约 1200 字</option>
+                    <option value="2000">长篇 · 约 2000 字</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="create-name">作品名称 <span>可选</span></label>
+                  <input id="create-name" data-role="create-name" maxlength="100" placeholder="留空自动提取正文标题">
+                </div>
+              </div>
+
+              <p class="create-settings-note">本地与豆包均采用流式播放；豆包连接会在本页复用，每次合成仍创建独立会话，完整音频自动写入音频库。</p>
+            </aside>
+          </form>
+
+          <section class="create-result-shell" data-role="create-result-host" aria-live="polite"></section>
+        </div>
+      </section>
+      <section class="view" id="view-custom" aria-labelledby="custom-title" hidden>
+        <header class="page-head">
+          <div>
+            <span class="page-eyebrow">VoxCPM2 语音生成</span>
+            <h1 id="custom-title">文字转语音</h1>
+            <p>选择预设音色，输入台词后生成自然音频。语言由文本自动识别。</p>
+          </div>
+          <div class="page-specs" aria-label="音频规格">
+            <span>48 kHz</span><span>PCM 流式</span><span>本地生成</span>
+          </div>
+        </header>
+
+        <form class="composer" data-generator data-mode="custom" novalidate>
+          <section class="composer-editor">
+            <div class="panel-heading">
+              <span class="panel-number">01</span>
+              <div><h2>台词</h2><p>输入需要朗读的文字。</p></div>
+            </div>
+            <label class="sr-only" for="custom-text">合成文本</label>
+            <textarea class="script-area" id="custom-text" name="text" required placeholder="输入要朗读的内容"></textarea>
+            <div class="editor-footer">
+              <span>标点和换行会影响停顿</span>
+            </div>
+          </section>
+
+          <aside class="composer-settings">
+            <div class="settings-head">
+              <span class="settings-label">声音设置</span>
+            </div>
+            <div class="field">
+              <label for="custom-speaker">预设音色</label>
+              <select id="custom-speaker" name="speaker" data-meta="speakers"></select>
+            </div>
+            <div class="field field-static">
+              <label>语言</label>
+              <span>自动识别文本语言</span>
+            </div>
+            <div class="field">
+              <label for="custom-instruct">表达方式 <span>可选</span></label>
+              <input id="custom-instruct" name="instruct" placeholder="例如：语速稍慢，像日常对话，减少夸张起伏">
+            </div>
+            <div class="field">
+              <label for="custom-name">作品名称 <span>可选</span></label>
+              <input id="custom-name" name="name" maxlength="100" placeholder="留空自动提取标题">
+            </div>
+            <button class="btn btn-primary btn-generate" type="submit">
+              <span>生成音频</span><svg><use href="#icon-arrow"></use></svg>
+            </button>
+            <div class="hint" data-role="status" aria-live="polite"></div>
+            <p class="settings-note">生成后会自动保存到音频库。</p>
+          </aside>
+        </form>
+      </section>
+
+      <section class="view" id="view-clone" aria-labelledby="clone-title" hidden>
+        <header class="page-head">
+          <div>
+            <span class="page-eyebrow">VoxCPM2 声音克隆</span>
+            <h1 id="clone-title">克隆声音</h1>
+            <p>上传一段清晰、安静的录音，VoxCPM2 会复刻声线并朗读新内容。</p>
+          </div>
+          <div class="page-specs" aria-label="克隆要求">
+            <span>3 秒以上</span><span>单人声</span><span>可选原话</span>
+          </div>
+        </header>
+
+        <form class="composer composer-clone" data-generator data-mode="clone" novalidate>
+          <section class="composer-editor">
+            <div class="panel-heading">
+              <span class="panel-number">01</span>
+              <div><h2>朗读文本</h2><p>输入克隆声音需要朗读的新内容。</p></div>
+            </div>
+            <label class="sr-only" for="clone-text">合成文本</label>
+            <textarea class="script-area" id="clone-text" name="text" required placeholder="输入要让克隆声音朗读的内容……"></textarea>
+            <div class="editor-footer">
+              <span>可从右侧音频库选择素材，也可直接上传录音</span>
+            </div>
+          </section>
+
+          <aside class="composer-settings">
+            <div class="settings-head">
+              <span class="settings-label">参考素材</span>
+            </div>
+            <div class="field">
+              <label for="clone-ref">参考音频</label>
+              <label class="upload-box" for="clone-ref" data-role="clone-upload-box">
+                <svg><use href="#icon-upload"></use></svg>
+                <strong data-role="clone-upload-title">选择或拖入音频</strong>
+                <span data-role="clone-upload-note">WAV / MP3 / M4A，建议 3 秒以上</span>
+              </label>
+              <input class="file-native" id="clone-ref" name="ref_audio" type="file" accept="audio/*">
+              <input type="hidden" name="ref_audio_id" data-role="clone-ref-id">
+              <div class="clone-selected-source" data-role="clone-selected-source" hidden>
+                <div>
+                  <span>已从音频库选择</span>
+                  <strong data-role="clone-selected-name"></strong>
+                </div>
+                <button type="button" data-role="clone-selected-clear">移除</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="clone-reftext">参考原话</label>
+              <input id="clone-reftext" name="ref_text" placeholder="准确填写参考音频中的原话">
+            </div>
+            <div class="field-grid">
+              <div class="field field-static">
+                <label>语言</label>
+                <span>自动识别文本语言</span>
+              </div>
+              <div class="field">
+                <label for="clone-name">作品名称</label>
+                <input id="clone-name" name="name" maxlength="100" placeholder="留空自动提取标题">
+              </div>
+            </div>
+            <button class="btn btn-primary btn-generate" type="submit">
+              <span>克隆并生成</span><svg><use href="#icon-arrow"></use></svg>
+            </button>
+            <div class="hint" data-role="status" aria-live="polite"></div>
+            <p class="settings-note">请只使用你有权使用的声音素材。</p>
+          </aside>
+
+          <aside class="clone-library-picker" data-role="clone-library-picker" aria-label="音频库待选素材">
+            <div class="clone-picker-head">
+              <div>
+                <span class="settings-label">音频库待选</span>
+                <p>直接选择已生成音频作为克隆参考</p>
+              </div>
+              <button class="mini clone-picker-refresh" type="button" data-role="clone-picker-refresh">刷新</button>
+            </div>
+            <label class="clone-picker-search" for="clone-library-query">
+              <svg aria-hidden="true"><use href="#icon-search"></use></svg>
+              <input id="clone-library-query" data-role="clone-picker-query" placeholder="搜索作品名称或台词">
+            </label>
+            <div class="clone-picker-list" data-role="clone-picker-list" aria-live="polite">
+              <div class="clone-picker-placeholder">正在读取音频库…</div>
+            </div>
+            <div class="clone-picker-empty" data-role="clone-picker-empty" hidden>
+              <svg aria-hidden="true"><use href="#icon-library"></use></svg>
+              <strong>没有可用素材</strong>
+              <span>先生成一段音频，或换一个关键词。</span>
+            </div>
+            <div class="clone-picker-foot">
+              <span data-role="clone-picker-status">正在加载…</span>
+              <div class="clone-picker-pagination">
+                <button class="mini" type="button" data-role="clone-picker-prev">上一页</button>
+                <button class="mini" type="button" data-role="clone-picker-next">下一页</button>
+              </div>
+            </div>
+          </aside>
+        </form>
+      </section>
+
+      <section class="view" id="view-design" aria-labelledby="design-title" hidden>
+        <header class="page-head">
+          <div>
+            <span class="page-eyebrow">VoxCPM2 音色设计</span>
+            <h1 id="design-title">设计音色</h1>
+            <p>用自然语言描述年龄、气质、语速和情绪，再让这个声音朗读文字。</p>
+          </div>
+          <div class="page-specs" aria-label="设计能力">
+            <span>自由描述</span><span>情绪控制</span><span>30 种语言</span>
+          </div>
+        </header>
+
+        <form class="composer composer-design" data-generator data-mode="design" novalidate>
+          <section class="composer-editor">
+            <div class="panel-heading">
+              <span class="panel-number">01</span>
+              <div><h2>台词</h2><p>输入需要这段声音朗读的内容。</p></div>
+            </div>
+            <label class="sr-only" for="design-text">合成文本</label>
+            <textarea class="script-area" id="design-text" name="text" required placeholder="输入希望这段声音说出的内容……"></textarea>
+            <div class="editor-footer">
+              <span>描述越具体，结果越稳定</span>
+            </div>
+          </section>
+
+          <aside class="composer-settings">
+            <div class="settings-head">
+              <span class="settings-label">声音描述</span>
+            </div>
+            <div class="voice-prompt-card">
+              <svg><use href="#icon-sparkle"></use></svg>
+              <label for="design-instruct">描述想要的声音</label>
+              <textarea id="design-instruct" name="instruct" placeholder="例如：沉稳的中年男声，语速缓慢，低音带一点磁性和颗粒感。"></textarea>
+            </div>
+            <div class="field-grid">
+              <div class="field field-static">
+                <label>语言</label>
+                <span>自动识别文本语言</span>
+              </div>
+              <div class="field">
+                <label for="design-name">作品名称</label>
+                <input id="design-name" name="name" maxlength="100" placeholder="留空自动提取标题">
+              </div>
+            </div>
+            <button class="btn btn-primary btn-generate" type="submit">
+              <span>设计并生成</span><svg><use href="#icon-arrow"></use></svg>
+            </button>
+            <div class="hint" data-role="status" aria-live="polite"></div>
+            <p class="settings-note">可以从年龄、音色、语速和说话方式开始描述。</p>
+          </aside>
+        </form>
+      </section>
+
+      <section class="view" id="view-stream" aria-labelledby="stream-title" hidden>
+        <header class="page-head">
+          <div>
+            <span class="page-eyebrow">VoxCPM2 实时朗读</span>
+            <h1 id="stream-title">连续生成与播放</h1>
+            <p>输入文字后，VoxCPM2 会边生成边播放，适合连续朗读和长内容。</p>
+          </div>
+          <div class="page-specs" aria-label="流式能力">
+            <span>原生流式</span><span>48 kHz</span><span>低延迟</span>
+          </div>
+        </header>
+
+        <div class="stream-layout">
+          <section class="stage-card">
+            <div class="stage-head">
+              <div><span class="stage-kicker">播放状态</span><h2>实时声音</h2></div>
+              <span class="live-chip">等待开始</span>
+            </div>
+
+            <div class="play-fx" data-role="play-fx">
+              <div class="wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="wave-caption"><strong data-role="fx-label">等待音频</strong><span>浏览器会边接收音频边播放</span></div>
+            </div>
+
+            <div class="live-editor">
+              <label for="stream-input">下一段播报内容</label>
+              <textarea id="stream-input" data-role="stream-input" placeholder="输入文字后发送，VoxCPM2 会增量生成并播放……"></textarea>
+              <div class="live-actions">
+                <button class="btn btn-primary" type="button" data-role="stream-send">
+                  <svg><use href="#icon-play"></use></svg><span>发送并播放</span>
+                </button>
+                <button class="btn btn-ghost" type="button" data-role="stream-stop">结束并保存</button>
+                <span class="shortcut-hint">Ctrl / ⌘ + Enter</span>
+              </div>
+            </div>
+
+            <div class="bar" aria-hidden="true"><i data-role="stream-bar"></i></div>
+            <div class="stage-status" data-role="stream-status" aria-live="polite">未连接</div>
+          </section>
+
+          <aside class="stream-sidebar">
+            <div class="auto-test-card">
+              <span class="auto-test-icon"><svg><use href="#icon-radio"></use></svg></span>
+              <div><strong>自动测试</strong><p>用固定自然女声朗读长文本，检查流式连贯性和音色稳定性。</p></div>
+              <button class="btn btn-light" type="button" data-role="stream-auto">开始测试</button>
+            </div>
+
+            <div class="stream-settings">
+              <div class="settings-head">
+                <span class="settings-label">朗读设置</span>
+              </div>
+              <label>合成模式</label>
+              <div class="radio-line" data-role="stream-mode-switch">
+                <label class="on"><input type="radio" name="stream-mode" value="custom" checked><span>预设</span></label>
+                <label><input type="radio" name="stream-mode" value="clone"><span>克隆</span></label>
+                <label><input type="radio" name="stream-mode" value="design"><span>设计</span></label>
+              </div>
+
+              <div class="stream-context-box">
+                <div class="stream-context-head">
+                  <span>上下文与风格</span>
+                  <small>仅辅助表达</small>
+                </div>
+                <label for="stream-context">对话背景 <span>不朗读</span></label>
+                <textarea id="stream-context" data-role="stream-context" maxlength="2000" placeholder="用户刚提出一个追问，希望回答简洁、自然。"></textarea>
+                <small class="stream-field-note">填写不朗读的背景信息，仅用于帮助理解语义和表达方式。</small>
+                <label for="stream-style">表达风格 <span>可选</span></label>
+                <input id="stream-style" data-role="stream-style" maxlength="500" placeholder="自然、克制，像日常交流；重点处稍作停顿，不要夸张。">
+              </div>
+
+              <div class="field-grid">
+                <div class="field field-static">
+                  <label>语言</label>
+                  <span>自动识别</span>
+                </div>
+                <div class="field" data-role="stream-speaker-panel">
+                  <label for="stream-speaker">预设音色</label>
+                  <select id="stream-speaker" data-role="stream-speaker" data-meta="speakers"></select>
+                </div>
+              </div>
+
+              <div class="field" data-role="stream-instruct-panel">
+                <label for="stream-instruct">语气指令 <span>可选</span></label>
+                <input id="stream-instruct" data-role="stream-instruct" placeholder="例如：自然交流、稍慢、减少夸张起伏">
+              </div>
+
+              <div class="stream-clone-fields" data-role="stream-clone-panel" hidden>
+                <div class="field">
+                  <label for="stream-ref-id">音频库素材</label>
+                  <div class="stream-ref-row">
+                    <select id="stream-ref-id" data-role="stream-ref-id">
+                      <option value="">选择音频库中的参考音频</option>
+                    </select>
+                    <button class="mini stream-ref-preview" type="button" data-role="stream-ref-preview" disabled>试听</button>
+                  </div>
+                  <small class="stream-field-note">选择后直接复用音频库中的原始文件</small>
+                </div>
+                <div class="stream-source-divider"><span>或上传本地文件</span></div>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="stream-ref">本地参考音频</label>
+                    <input id="stream-ref" data-role="stream-ref" type="file" accept="audio/*">
+                  </div>
+                  <div class="field">
+                    <label for="stream-reftext">参考原话 <span>可选</span></label>
+                    <input id="stream-reftext" data-role="stream-reftext" placeholder="填写原话可提升相似度">
+                  </div>
+                </div>
+              </div>
+
+              <div class="field" data-role="stream-design-panel" hidden>
+                <label for="stream-design">声音描述</label>
+                <textarea id="stream-design" data-role="stream-design" placeholder="描述希望实时输出的声音"></textarea>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-doubao" aria-labelledby="doubao-title" hidden>
+        <header class="page-head">
+          <div>
+            <span class="page-eyebrow">火山引擎 · 流式语音合成</span>
+            <h1 id="doubao-title">豆包语音</h1>
+            <p>选择音色并输入台词，边生成边试听，完成后的音频会自动保存到音频库。</p>
+          </div>
+          <div class="page-specs" aria-label="豆包接口规格">
+            <span>WebSocket</span><span>24 kHz PCM</span><span>自动入库</span>
+          </div>
+        </header>
+
+        <div class="doubao-layout">
+          <section class="doubao-workbench" data-role="doubao-panel" aria-busy="false">
+            <div class="doubao-workbench-head">
+              <div>
+                <span class="doubao-kicker">在线合成</span>
+                <h2>生成语音</h2>
+                <p>保持连接连续生成，音频边接收边播放。</p>
+              </div>
+              <span class="doubao-state" data-role="doubao-state">等待开始</span>
+            </div>
+
+            <div class="doubao-editor">
+              <label for="doubao-text">台词</label>
+              <textarea id="doubao-text" data-role="doubao-text" data-doubao-input maxlength="5000" placeholder="例如：今天先到这里吧，后面的内容我们整理好再继续。语气自然一点，像正常交流。"></textarea>
+              <div class="doubao-editor-meta">
+                <span data-role="doubao-count">0 / 5000</span>
+                <span>豆包会自动处理断句，不需要手动逐句发送</span>
+              </div>
+            </div>
+
+            <div class="doubao-loading" data-role="doubao-loading" hidden aria-live="polite">
+              <span class="doubao-loading-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <div>
+                <strong data-role="doubao-loading-title">正在准备豆包语音</strong>
+                <span data-role="doubao-loading-note">正在完成鉴权与会话初始化…</span>
+              </div>
+            </div>
+
+            <div class="doubao-actions">
+              <button class="btn btn-primary" type="button" data-role="doubao-start">
+                <svg><use href="#icon-play"></use></svg><span>生成语音</span>
+              </button>
+              <button class="btn btn-ghost" type="button" data-role="doubao-stop" disabled>停止</button>
+              <span class="doubao-shortcut">Ctrl / ⌘ + Enter</span>
+            </div>
+            <div class="hint" data-role="doubao-status" aria-live="polite">等待开始</div>
+
+            <div class="doubao-result" data-role="doubao-result" hidden>
+              <div class="doubao-result-head">
+                <div>
+                  <span class="doubao-kicker">本次生成</span>
+                  <strong data-role="doubao-result-title">未命名音频</strong>
+                </div>
+                <div class="doubao-result-actions">
+                  <button class="mini" type="button" data-role="doubao-replay">
+                    <svg><use href="#icon-play"></use></svg><span data-role="doubao-replay-label">重播</span>
+                  </button>
+                  <a class="mini" data-role="doubao-library" href="#view-library">查看音频库</a>
+                  <a class="mini" data-role="doubao-download" href="#" download>下载 WAV</a>
+                </div>
+              </div>
+              <div class="doubao-result-player">
+                <div class="doubao-wave" data-role="doubao-wave" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="doubao-result-copy">
+                  <strong data-role="doubao-result-state">可以重播</strong>
+                  <span data-role="doubao-result-meta">PCM · 24 kHz · 单声道</span>
+                </div>
+              </div>
+              <audio data-role="doubao-audio" preload="metadata"></audio>
+            </div>
+
+            <dl class="doubao-metrics">
+              <div><dt>连接状态</dt><dd data-role="doubao-connect-ms">—</dd></div>
+              <div><dt>首包耗时</dt><dd data-role="doubao-first-ms">—</dd></div>
+              <div><dt>音频片段</dt><dd data-role="doubao-chunks">0</dd></div>
+              <div><dt>音频时长</dt><dd data-role="doubao-duration">0.0 秒</dd></div>
+              <div><dt>计费字符</dt><dd data-role="doubao-usage">—</dd></div>
+              <div><dt>日志 ID</dt><dd class="doubao-logid" data-role="doubao-logid">—</dd></div>
+            </dl>
+
+            <details class="doubao-events">
+              <summary>连接详情 <span data-role="doubao-event-count">0</span></summary>
+              <ol data-role="doubao-events"></ol>
+            </details>
+          </section>
+
+          <aside class="doubao-settings">
+            <div class="settings-head">
+              <span class="settings-label">连接凭证</span>
+            </div>
+            <div class="doubao-server-state" data-role="doubao-server-state">
+              <i></i>
+              <div>
+                <strong>正在读取服务端配置</strong>
+                <span>凭证只用于当前页面连接</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="doubao-api-key">API Key</label>
+              <input id="doubao-api-key" data-role="doubao-api-key" data-doubao-input type="password" autocomplete="off" spellcheck="false" placeholder="服务端已配置时可留空">
+            </div>
+            <details class="doubao-legacy">
+              <summary>使用旧版 App ID / Access Token</summary>
+              <div class="field">
+                <label for="doubao-app-id">App ID</label>
+                <input id="doubao-app-id" data-role="doubao-app-id" data-doubao-input autocomplete="off" spellcheck="false" placeholder="旧版控制台 App ID">
+              </div>
+              <div class="field">
+                <label for="doubao-access-token">Access Token</label>
+                <input id="doubao-access-token" data-role="doubao-access-token" data-doubao-input type="password" autocomplete="off" spellcheck="false" placeholder="旧版控制台 Access Token">
+              </div>
+            </details>
+            <p class="doubao-field-note">这里需要「语音技术 → API Key 管理」中的语音 API Key；火山方舟的 <code>ark-...</code> 密钥不适用于此接口。凭证只随当前 WebSocket 发送到本机后端，不会写入浏览器存储或磁盘。留空时使用服务端环境变量。</p>
+
+            <div class="settings-head doubao-settings-divider">
+              <span class="settings-label">声音设置</span>
+            </div>
+            <div class="field">
+              <label for="doubao-voice">音色</label>
+              <select id="doubao-voice" data-role="doubao-voice" data-doubao-input></select>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="doubao-resource">模型版本</label>
+                <select id="doubao-resource" data-role="doubao-resource" data-doubao-input></select>
+              </div>
+              <div class="field">
+                <label for="doubao-sample-rate">采样率</label>
+                <select id="doubao-sample-rate" data-role="doubao-sample-rate" data-doubao-input>
+                  <option value="24000">24 kHz（推荐）</option>
+                  <option value="16000">16 kHz</option>
+                  <option value="48000">48 kHz</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="doubao-speech-rate">语速</label>
+                <select id="doubao-speech-rate" data-role="doubao-speech-rate" data-doubao-input>
+                  <option value="-25">偏慢</option>
+                  <option value="-10">稍慢</option>
+                  <option value="0" selected>自然</option>
+                  <option value="10">稍快</option>
+                  <option value="25">偏快</option>
+                </select>
+              </div>
+              <div class="field field-static">
+                <label>语言</label>
+                <span>随音色与文本自动识别</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="doubao-context">语气与场景 <span>不朗读</span></label>
+              <textarea id="doubao-context" data-role="doubao-context" data-doubao-input maxlength="500" placeholder="例如：自然、克制的日常交流语气，语速平稳，短句也保持连贯。"></textarea>
+              <small class="doubao-field-note">仅描述表达方式，不会作为台词朗读；豆包 2.0 支持此参数。</small>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-library" aria-labelledby="library-title" hidden>
+        <header class="page-head">
+          <div>
+            <span class="page-eyebrow">音频库</span>
+            <h1 id="library-title">生成的音频</h1>
+            <p>试听、下载和管理已生成的音频。</p>
+          </div>
+          <div class="page-specs" aria-label="音频库信息">
+            <span>本地文件</span><span>WAV</span><span data-role="library-header-total">—</span>
+          </div>
+        </header>
+
+        <div class="library-panel">
+          <div class="library-toolbar">
+            <label class="search-field">
+              <svg><use href="#icon-search"></use></svg>
+              <input data-role="library-query" placeholder="搜索作品名称、台词或音色">
+            </label>
+            <select data-role="library-mode" aria-label="按模式筛选">
+              <option value="">全部模式</option>
+              <option value="custom">预设音色</option>
+              <option value="clone">声音克隆</option>
+              <option value="design">设计音色</option>
+              <option value="doubao">豆包语音</option>
+            </select>
+            <button class="btn btn-ghost" type="button" data-role="library-search">搜索</button>
+            <button class="btn btn-danger" type="button" data-role="library-batch-delete">删除所选</button>
+          </div>
+
+          <div class="library-meta-row">
+            <span data-role="library-total">正在读取音频库…</span>
+            <span class="library-meta-note">按创建时间倒序排列</span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="check-col"><input type="checkbox" data-role="library-check-all" aria-label="全选"></th>
+                  <th>作品</th>
+                  <th>模式</th>
+                  <th>台词</th>
+                  <th>时长</th>
+                  <th>创建时间</th>
+                  <th class="ops-col">操作</th>
+                </tr>
+              </thead>
+              <tbody data-role="library-body"></tbody>
+            </table>
+          </div>
+          <div class="empty" data-role="library-empty" hidden>
+            <span class="empty-icon"><svg><use href="#icon-wave"></use></svg></span>
+            <strong>还没有音频作品</strong>
+            <p>从左侧选择一种创作方式，生成第一段声音。</p>
+          </div>
+          <div class="hint" data-role="library-status" aria-live="polite"></div>
+          <div class="pager">
+            <span class="pager-spacer"></span>
+            <div class="row">
+              <button class="mini" type="button" data-role="library-prev">上一页</button>
+              <button class="mini" type="button" data-role="library-next">下一页</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="player-dock" data-role="audio-player" hidden>
+          <div class="player-wave" data-role="player-wave" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="player-track">
+            <span class="player-kicker">正在播放</span>
+            <strong data-role="player-name">未选择音频</strong>
+            <span data-role="player-meta">等待播放</span>
+          </div>
+          <button class="player-toggle" type="button" data-role="player-toggle" aria-label="暂停">
+            <svg data-role="player-toggle-icon"><use href="#icon-pause"></use></svg>
+          </button>
+          <div class="player-progress">
+            <input type="range" min="0" max="100" value="0" step="0.1" data-role="player-seek" aria-label="播放进度">
+            <div class="player-time">
+              <span data-role="player-current">00:00</span>
+              <span data-role="player-duration">00:00</span>
+            </div>
+          </div>
+          <a class="mini player-download" data-role="player-download" href="#" download>下载</a>
+          <button class="player-close" type="button" data-role="player-close" aria-label="关闭播放器">
+            <svg><use href="#icon-close"></use></svg>
+          </button>
+          <audio data-role="audio-element" preload="metadata"></audio>
+        </div>
+      </section>
+
+      <section class="view" id="view-project-files" aria-labelledby="project-files-title" hidden>
+        <header class="page-head project-page-head">
+          <div>
+            <span class="page-eyebrow">源码与目录</span>
+            <h1 id="project-files-title">项目文件</h1>
+            <p>按照仓库原始层级浏览项目，点击文件可在右侧直接查看只读内容。</p>
+          </div>
+          <div class="page-specs" aria-label="项目文件信息">
+            <span data-role="project-root">读取目录中</span>
+            <span data-role="project-file-count">— 个文件</span>
+            <span>只读预览</span>
+          </div>
+        </header>
+
+        <div class="project-browser">
+          <aside class="project-tree-panel" aria-label="项目目录树">
+            <div class="project-panel-head">
+              <div>
+                <span class="settings-label">目录层级</span>
+                <small>目录在前，文件按名称排列</small>
+              </div>
+              <span class="project-tree-count" data-role="project-count">—</span>
+            </div>
+            <div class="project-tree" data-role="project-tree" aria-live="polite">
+              <div class="project-browser-message">
+                <span class="project-loading-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+                <strong>正在读取项目目录</strong>
+              </div>
+            </div>
+            <p class="project-tree-note">模型、音频库、声音锚点和输出目录只显示位置，不展开内容。</p>
+          </aside>
+
+          <article class="project-preview" aria-label="文件预览">
+            <header class="project-preview-head">
+              <div class="project-preview-title">
+                <span class="settings-label">文件预览</span>
+                <strong data-role="project-file-name">选择左侧文件</strong>
+                <code data-role="project-file-path">—</code>
+              </div>
+              <div class="project-preview-actions">
+                <span class="project-file-meta" data-role="project-file-meta"></span>
+                <button class="mini" type="button" data-role="project-copy" disabled>复制内容</button>
+              </div>
+            </header>
+            <div class="project-preview-empty" data-role="project-preview-empty">
+              <span class="empty-icon"><svg><use href="#icon-file"></use></svg></span>
+              <strong>还没有选择文件</strong>
+              <p>从左侧目录中选择一个文本文件开始预览。</p>
+            </div>
+            <pre class="project-code" data-role="project-code" hidden><code></code></pre>
+            <div class="hint" data-role="project-status" aria-live="polite"></div>
+          </article>
+        </div>
+      </section>
+      <section class="view" id="view-service" aria-labelledby="service-title" hidden>
+        <header class="page-head service-page-head">
+          <div>
+            <span class="page-eyebrow">本机运行中心</span>
+            <h1 id="service-title">服务管理</h1>
+            <p>集中查看 WSL、Dify、Docker 与 Windows 本机服务，在当前页面完成检测、启停和资源监控。</p>
+          </div>
+          <div class="page-specs" aria-label="服务信息">
+            <span>WSL + Windows</span><span>统一服务目录</span><span>仅本机控制</span>
+          </div>
+        </header>
+        <div class="service-manager" data-role="service-manager"></div>
+      </section>
+      <section class="view" id="view-api-docs" aria-labelledby="api-docs-title" hidden>
+        <header class="page-head api-docs-page-head">
+          <div>
+            <span class="page-eyebrow">开发参考</span>
+            <h1 id="api-docs-title">接口文档</h1>
+            <p>集中查阅 REST、VoxCPM2 流式和豆包语音协议。页面直接读取仓库中的 Markdown 文档。</p>
+          </div>
+          <div class="api-docs-actions" aria-label="文档操作">
+            <a class="btn btn-ghost" href="/docs" target="_blank" rel="noopener noreferrer">原生 Swagger</a>
+            <a class="btn btn-primary" href="/api/docs/raw" download>下载 Markdown</a>
+          </div>
+        </header>
+
+        <div class="api-docs-shell">
+          <aside class="api-docs-sidebar">
+            <div class="api-docs-sidebar-head">
+              <div>
+                <span class="settings-label">文档目录</span>
+                <small>按章节快速定位</small>
+              </div>
+              <span class="api-docs-count" data-role="api-docs-count">—</span>
+            </div>
+            <label class="api-docs-search">
+              <svg aria-hidden="true"><use href="#icon-search"></use></svg>
+              <input type="search" data-role="api-docs-search" placeholder="查找章节" disabled>
+            </label>
+            <nav class="api-docs-toc" data-role="api-docs-toc" aria-label="接口文档目录">
+              <p class="api-docs-toc-empty">正在读取目录…</p>
+            </nav>
+            <div class="api-docs-source">
+              <div><span>文档源</span><code>docs/API.md</code></div>
+              <span>更新于 <time data-role="api-docs-updated">—</time></span>
+              <span data-role="api-docs-status" aria-live="polite">等待加载</span>
+            </div>
+          </aside>
+
+          <article class="api-docs-article" data-role="api-docs-content" aria-live="polite">
+            <div class="api-docs-message api-docs-loading">
+              <span class="api-docs-loading-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+              <strong>正在读取接口文档</strong>
+              <p>内容来自 docs/API.md</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script type="module" src="/static/js/app.js?v=20261120-2"></script>
+</body>
+</html>
+
+
